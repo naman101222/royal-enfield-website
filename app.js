@@ -155,6 +155,31 @@ window.addEventListener('scroll', () => {
   handleNavbarScroll();
 });
 
+// Mobile menu toggle logic
+const menuToggle = document.querySelector('.mobile-menu-toggle');
+const toggleIcon = menuToggle.querySelector('.material-symbols-outlined');
+
+menuToggle.addEventListener('click', () => {
+  customHeader.classList.toggle('open');
+  if (customHeader.classList.contains('open')) {
+    toggleIcon.textContent = 'close';
+    document.body.style.overflow = 'hidden'; // Lock background scrolling
+  } else {
+    toggleIcon.textContent = 'menu';
+    document.body.style.overflow = '';
+  }
+});
+
+// Close mobile menu when clicking any link
+const navLinks = document.querySelectorAll('.nav-links-container .nav-link');
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    customHeader.classList.remove('open');
+    toggleIcon.textContent = 'menu';
+    document.body.style.overflow = '';
+  });
+});
+
 // Initialize Preloading & State
 preloadImages();
 handleNavbarScroll();

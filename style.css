@@ -243,13 +243,21 @@ body {
 }
 
 #animation-canvas {
-  max-width: 100vw;
-  max-height: 100vh;
-  width: auto;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+}
+
+@media (min-width: 769px) {
+  #animation-canvas {
+    width: auto;
+    height: auto;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
 }
 
 /* Subtle Vignette Overlay */
@@ -264,14 +272,77 @@ body {
   z-index: 6;
 }
 
-/* Mobile Responsiveness */
+/* Mobile-only CTA and Toggle utilities */
+.mobile-only-cta {
+  display: none !important;
+}
+
+/* Mobile Responsiveness & Navigation drawer */
 @media (max-width: 768px) {
-  header {
-    padding: 1rem;
+  .custom-nav-header {
+    padding: 1.1rem 1.5rem;
+  }
+  .custom-nav-header.scrolled {
+    padding: 0.75rem 1.5rem;
   }
   
-  .tagline-header {
-    display: none;
+  .logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.15rem;
+    z-index: 101; /* Remain visible above drawer overlay */
+  }
+
+  .nav-actions {
+    display: none !important;
+  }
+
+  .mobile-menu-toggle {
+    z-index: 101; /* Remain visible above drawer overlay */
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .nav-links-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(9, 9, 9, 0.98);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.2rem;
+    padding: 2rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .custom-nav-header.open .nav-links-container {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    font-size: 1.1rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .mobile-only-cta {
+    display: inline-block !important;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary) !important;
+    padding: 0.6rem 2rem;
+    border-radius: 9999px;
+    margin-top: 1rem;
   }
 }
 
